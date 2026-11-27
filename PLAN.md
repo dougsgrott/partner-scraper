@@ -198,7 +198,7 @@ two different fetch/parse paths (Anthropic docs vs cookbook).
 
 ```yaml
 defaults:
-  user_agent: "indicium-docs-scraper/0.2 (+doug.sgrott@gmail.com)"
+  user_agent: "company-docs-scraper/0.2"
   concurrency: 2              # per host, simultaneous in-flight requests
   requests_per_second: 1      # per host, token bucket — the binding constraint
   jitter_s: 0.3               # random extra delay, so we never look like a metronome

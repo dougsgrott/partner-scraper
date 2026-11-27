@@ -11,7 +11,7 @@ import hashlib
 import inspect
 from collections.abc import Callable
 
-from . import docusaurus, nextjs_article, passthrough_md
+from . import docusaurus, ms_learn, nextjs_article, passthrough_md, snowflake_md
 from .base import Extracted, RawPayload
 
 Extractor = Callable[[RawPayload], Extracted]
@@ -20,12 +20,16 @@ EXTRACTORS: dict[str, Extractor] = {
     docusaurus.NAME: docusaurus.extract,
     nextjs_article.NAME: nextjs_article.extract,
     passthrough_md.NAME: passthrough_md.extract,
+    snowflake_md.NAME: snowflake_md.extract,
+    ms_learn.NAME: ms_learn.extract,
 }
 
 VERSIONS: dict[str, str] = {
     docusaurus.NAME: docusaurus.VERSION,
     nextjs_article.NAME: nextjs_article.VERSION,
     passthrough_md.NAME: passthrough_md.VERSION,
+    snowflake_md.NAME: snowflake_md.VERSION,
+    ms_learn.NAME: ms_learn.VERSION,
 }
 
 

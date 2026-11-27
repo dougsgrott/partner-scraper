@@ -105,7 +105,7 @@ already proved, turning 6.1M tokens of diff into 92k. Phase 2 below builds it; p
 run fully without it.
 
 **Item 22 — gap analysis against our own product surface — is not in either phase.** The
-repo holds no representation of what Indicium supports, and inventing a proxy would be
+repo holds no representation of what Company supports, and inventing a proxy would be
 §7's "do not infer." It is blocked on an input, not on engineering.
 
 ## Layout
@@ -472,7 +472,7 @@ confirm the candidate generator was wrong rather than the judge.
 ## Not in this phase
 
 - **Item 22**, gap analysis against our own product surface. Blocked on an input the repo
-  does not have: a list of what Indicium supports, joined on the concept layer phase 2
+  does not have: a list of what Company supports, joined on the concept layer phase 2
   builds. Recorded, not attempted.
 - **Section-level nodes.** 27,702 edges name a `#fragment` and the corpus holds 62,861 H2+
   headings, so a section graph is real and reachable — but it multiplies the node set

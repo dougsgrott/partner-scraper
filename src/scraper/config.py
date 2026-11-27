@@ -20,7 +20,9 @@ import yaml
 from pydantic import BaseModel, ConfigDict, Field
 
 Fetcher = Literal["markdown_endpoint", "http", "browser"]
-Extractor = Literal["passthrough_md", "docusaurus", "nextjs_article", "generic"]
+Extractor = Literal[
+    "passthrough_md", "docusaurus", "nextjs_article", "snowflake_md", "ms_learn", "generic"
+]
 
 
 class DumpSeed(BaseModel):
@@ -54,7 +56,7 @@ class Defaults(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     user_agent: str = Field(
-        default="indicium-docs-scraper/0.2 (+doug.sgrott@gmail.com)",
+        default="company-docs-scraper/0.2",
         description="Sent on every request. Identify honestly and leave a contact.",
     )
     timeout_s: float = Field(default=30.0, gt=0)

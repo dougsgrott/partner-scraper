@@ -2,7 +2,7 @@
 # Politeness knobs (concurrency, requests_per_second, retries) join `defaults` in step 3.
 
 defaults:
-  user_agent: "indicium-docs-scraper/0.2 (+doug.sgrott@gmail.com)"
+  user_agent: "company-docs-scraper/0.2"
   timeout_s: 30
   respect_robots: true # drop robots.txt-disallowed URLs from the worklist
 
@@ -55,6 +55,49 @@ sources:
     exclude_paths: []
     fetcher: browser
     extractor: docusaurus
+
+  microsoft-copilot-docs:
+    company: microsoft
+    # Copilot docs span four docsets on learn.microsoft.com; the dump pools their en-us
+    # sitemap partitions (copilot, microsoft-copilot-studio, microsoft-sales-copilot,
+    # microsoft-365 — Microsoft 365 Copilot lives inside the microsoft-365 docset).
+    #
+    # Deliberately no `sitemap` seed: learn.microsoft.com's robots.txt declares the
+    # site-wide index (5,395 partition files, 5.19M URLs), and `sitemap.collect` always
+    # follows robots-declared sitemaps — a live seed would make every online worklist
+    # build crawl the whole index. Refresh the dump from the partition sitemaps instead:
+    #   https://learn.microsoft.com/_sitemaps/{docset}_en-us_1.xml
+    seeds:
+      - {type: dump, path: sitemap-dumps/microsoft_copilot_urls.txt}
+    include_paths:
+      - /en-us/copilot/
+      - /en-us/microsoft-copilot-studio/
+      - /en-us/microsoft-sales-copilot/
+      - /en-us/microsoft-365/copilot/
+    exclude_paths: []
+    fetcher: http
+    # No `.md` twin (probed 2026-09-22) and neither Docusaurus nor Next.js in shape, so
+    # it gets its own extractor — docs/ms-learn-extractor-plan.md — which also buckets
+    # the two flat docsets (microsoft-copilot-studio, microsoft-sales-copilot) under a
+    # per-docset catch-all category, since they have no real subdirectory taxonomy.
+    extractor: ms_learn
+
+  snowflake-docs:
+    company: snowflake
+    # One flat English-only sitemap (robots.txt declares this same file and nothing
+    # else, so a live seed is safe). No lastmod on any entry, like Databricks.
+    # Every page serves a `.md` twin at `<url>.md` (`text/markdown`; verified 25/25 on
+    # a random sample plus every top-level section, 2026-09-22). The twins are Sphinx
+    # output with embedded JSX/HTML islands (tables, definition lists, sidebars), so
+    # they get their own extractor — docs/snowflake-extractor-plan.md — which also
+    # strips the constant "Documentation Index" preamble.
+    seeds:
+      - {type: dump, path: sitemap-dumps/snowflake_all_urls.txt}
+      - {type: sitemap, url: https://docs.snowflake.com/en/sitemap.xml}
+    include_paths: [/en/]
+    exclude_paths: []
+    fetcher: markdown_endpoint
+    extractor: snowflake_md
 
 # Global filters, overridable per run (e.g. from CLI flags).
 filters:

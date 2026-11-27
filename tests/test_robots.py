@@ -101,9 +101,9 @@ def test_allow_wins_exact_length_tie():
 def test_specific_agent_group_beats_wildcard():
     text = (
         "User-agent: *\nDisallow: /\n\n"
-        "User-agent: indicium-docs-scraper\nAllow: /\n"
+        "User-agent: company-docs-scraper\nAllow: /\n"
     )
-    assert parse(text, user_agent="indicium-docs-scraper/0.2 (+x@y.z)").allows("/anything")
+    assert parse(text, user_agent="company-docs-scraper/0.2 (+x@y.z)").allows("/anything")
     assert not parse(text, user_agent="other-bot/1.0").allows("/anything")
 
 

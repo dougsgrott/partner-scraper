@@ -43,7 +43,7 @@ def notebook_check(data_dir: str, sample: int, delay: float = 1.0):
     picked = random.Random(0).sample(pages, min(sample, len(pages)))
     results, errors = [], []
     with httpx.Client(follow_redirects=True, timeout=30,
-                      headers={"User-Agent": "indicium-docs-scraper/0.2"}) as client:
+                      headers={"User-Agent": "company-docs-scraper/0.2"}) as client:
         for front, body in picked:
             url = fidelity.raw_github_url(str(front["source_file_url"]))
             try:

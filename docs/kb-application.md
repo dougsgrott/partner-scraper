@@ -134,7 +134,7 @@ series**, not a snapshot. Nothing off the shelf does this for a vendor's documen
 22. **Gap analysis against your own product surface** — where the vendor documents
     something you do not support, and where you support something they do not document.
     **Blocked on an input, not on engineering:** the repo holds no representation of what
-    Indicium supports, and a proxy would be a guess.
+    Company supports, and a proxy would be a guess.
 23. **Taxonomy mining.** **Built.** 122 category terms, 5,893 breadcrumb trail nodes with
     parents, 17,052 anchor aliases, 63 code languages, 40 authors, 14 tags and 646
     external hosts, in `state/graph.db`'s `terms` table.

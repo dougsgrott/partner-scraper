@@ -40,3 +40,5 @@ CLAUDE.md
 
 # Tool caches
 .ruff_cache/
+
+ignore/
